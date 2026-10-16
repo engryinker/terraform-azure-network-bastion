@@ -36,7 +36,7 @@ variable "bastion_hosts" {
     ip_connect_enabled        = optional(bool, null)
     kerberos_enabled          = optional(bool, null)
     copy_paste_enabled        = optional(bool, null)
-    zones                     = optional(set(string), null)
+    zones                     = optional(set(string), ["1", "2", "3"])
     session_recording_enabled = optional(bool, null)
     shareable_link_enabled    = optional(bool, null)
     tunneling_enabled         = optional(bool, null)
