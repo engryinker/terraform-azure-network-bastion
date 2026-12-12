@@ -7,10 +7,10 @@ module "bastion_host" {
   version  = "0.9.0"
   for_each = var.bastion_hosts
 
-  name                      = each.value.name
+  name                      = local.bastion_hosts_names[each.key]
   location                  = var.location
   parent_id                 = data.azurerm_resource_group.this.id
-  tags                      = coalesce(each.value.tags, var.tags)
+  tags                      = local.bastion_hosts_tags[each.key]
   enable_telemetry          = coalesce(each.value.enable_telemetry, var.enable_telemetry)
   file_copy_enabled         = each.value.file_copy_enabled
   sku                       = each.value.sku
